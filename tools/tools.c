@@ -258,7 +258,7 @@ void gptrarray_printf(GPtrArray *gptrarray, const char *fmt, ...)
 int set_conf_contents(const char *conf, const char *contents)
 {
 	GError *error = NULL;
-	mode_t mask = umask(~(S_IRUSR | S_IWUSR | S_IRGRP));
+	mode_t mask = umask(~(S_IRUSR | S_IWUSR | S_IRGRP) & 0777);
 
 	g_file_set_contents(conf, contents, -1, &error);
 	umask(mask);
